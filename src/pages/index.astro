@@ -1,13 +1,13 @@
 ---
-const title = "Reaction Time Test – Measure Your Reflexes in Milliseconds";
-const description = "Test your reaction speed with a free online reaction time tester. Complete five rounds, see your average in milliseconds, and track your personal best.";
+const title = "Reaction Time Test – Check Your Reflexes in Milliseconds";
+const description = "How fast are your reflexes? Take this free five-round reaction time test, see your average score, and track your personal best.";
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="theme-color" content="#f7f7f2" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href="https://reactiontimetester.com/" />
@@ -17,46 +17,63 @@ const description = "Test your reaction speed with a free online reaction time t
     <meta property="og:url" content="https://reactiontimetester.com/" />
     <meta name="twitter:card" content="summary" />
     <style>
-      :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b1020;color:#f7f8fc;font-synthesis:none;text-rendering:optimizeLegibility}
-      *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#25345c 0,transparent 48%),#0b1020;color:#f7f8fc}
-      a{color:inherit}.shell{width:min(100% - 36px,980px);margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:800;letter-spacing:-.04em;font-size:19px}.brand span{color:#8b9cff}.pill{font-size:12px;color:#b8c2df;border:1px solid #ffffff20;border-radius:30px;padding:8px 12px}
-      main{padding:64px 0 54px}.intro{text-align:center;margin-bottom:32px}.eyebrow{color:#9eacff;font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.intro h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.055em;line-height:1.04;margin:15px 0}.intro p{color:#aab4cd;max-width:560px;margin:0 auto;line-height:1.7;font-size:15px}
-      .test-card{max-width:760px;margin:0 auto;background:#131b30;border:1px solid #ffffff18;border-radius:24px;padding:22px;box-shadow:0 25px 80px #0005}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#0c1427;border:1px solid #ffffff10;border-radius:14px;padding:13px 15px}.stat small{display:block;color:#8996b4;font-size:11px;text-transform:uppercase;letter-spacing:.1em}.stat strong{display:block;font-size:21px;margin-top:5px;font-variant-numeric:tabular-nums}
-      #arena{width:100%;min-height:300px;border:0;border-radius:17px;background:#26365f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;cursor:pointer;user-select:none;transition:background .12s ease;outline-offset:4px}#arena:focus-visible{outline:3px solid #fff}#arena.waiting{background:#b94b55}#arena.ready{background:#16a36c}#arena.result{background:#26365f;cursor:default}
-      .arena-icon{font-size:36px;margin-bottom:12px}.arena-title{font-size:clamp(23px,4vw,32px);font-weight:800;letter-spacing:-.04em}.arena-sub{font-size:14px;color:#e0e7ff;margin-top:10px;max-width:430px;line-height:1.6}.arena-hint{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:#d2dcff;margin-top:23px}
-      .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:12px;padding:13px 20px;background:#8294ff;color:#10162b;font-weight:800;font-size:14px;cursor:pointer}.btn.secondary{background:#202b45;color:#e5eaff;border:1px solid #ffffff18}.btn:disabled{opacity:.45;cursor:not-allowed}.below{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:16px auto 0}.panel{background:#131b30;border:1px solid #ffffff15;border-radius:18px;padding:19px}.panel h2{font-size:15px;margin:0 0 12px}.panel p,.panel li{font-size:13px;color:#aab4cd;line-height:1.7}.panel ul{padding-left:18px;margin:0}.score-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10;font-size:13px;color:#aab4cd}.score-row:last-child{border:0}.score-row strong{color:#f7f8fc;font-variant-numeric:tabular-nums}
-      .faq{max-width:760px;margin:40px auto 0}.faq h2{font-size:22px;letter-spacing:-.03em}.faq details{border-bottom:1px solid #ffffff18;padding:15px 0}.faq summary{font-weight:700;font-size:14px;cursor:pointer}.faq details p{color:#aab4cd;font-size:13px;line-height:1.7}.footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#8490ac;font-size:12px;text-align:center}
-      @media(max-width:600px){main{padding:42px 0}.test-card{padding:13px;border-radius:19px}.stats{gap:7px}.stat{padding:11px 9px}.stat strong{font-size:18px}#arena{min-height:270px}.below{grid-template-columns:1fr}.pill{font-size:10px}}
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+      :root{font-family:'DM Sans',sans-serif;color:#20251f;background:#f7f7f2;font-synthesis:none;text-rendering:optimizeLegibility}
+      *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#e8eddf 0,transparent 42%),#f7f7f2;color:#20251f}button{font:inherit}
+      .wrap{width:min(100% - 40px,1040px);margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4e6dc}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.7px}.logo-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#d9f36a;color:#26301c;font-size:18px}.logo span:last-child{color:#7b8275}.nav-right{display:flex;align-items:center;gap:8px;color:#747c6e;font-size:12px;font-weight:600}.dot{width:7px;height:7px;border-radius:50%;background:#9acb42}
+      main{padding:55px 0 76px}.hero{text-align:center;margin:0 auto 30px}.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #e2e6d8;border-radius:99px;background:#ffffffa8;color:#66714f;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,6vw,62px);letter-spacing:-3.5px;line-height:1.02;margin:18px 0 13px;font-weight:700}.hero h1 em{font-style:normal;color:#809d36}.hero p{max-width:530px;margin:0 auto;color:#737a6e;font-size:15px;line-height:1.7}
+      .game{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e8e9e1;border-radius:24px;box-shadow:0 18px 55px #26301a0b;padding:24px}.game-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.game-label{font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#7b8373}.round-count{font-size:12px;font-weight:700;color:#747b6e;background:#f4f5ef;padding:8px 11px;border-radius:99px}.progress{height:5px;background:#eff1e9;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:#b4d94e;border-radius:99px;transition:width .25s ease}
+      .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.metric{padding:14px 16px;border:1px solid #eceee7;background:#fbfcf9;border-radius:15px}.metric small{display:block;color:#899081;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.metric strong{display:block;margin-top:5px;font-family:'Space Grotesk',sans-serif;font-size:23px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+      #arena{position:relative;width:100%;min-height:300px;border:0;border-radius:18px;background:#f0f2e9;color:#273021;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;cursor:pointer;user-select:none;transition:background .18s ease,color .18s ease,transform .18s ease;overflow:hidden}#arena:focus-visible{outline:3px solid #789b2f;outline-offset:4px}#arena:active{transform:scale(.997)}#arena.waiting{background:#f6e8d9;color:#583b28}#arena.ready{background:#b8e45a;color:#26351a;cursor:crosshair}#arena.result{background:#edf1e5;color:#273021;cursor:default}
+      .arena-symbol{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#ffffffa8;font-size:25px;margin-bottom:17px}.arena-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(25px,4vw,36px);font-weight:700;letter-spacing:-1.5px}.arena-sub{max-width:420px;margin-top:9px;color:inherit;opacity:.72;font-size:14px;line-height:1.65}.arena-hint{margin-top:22px;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;opacity:.58}
+      .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.btn{min-height:46px;border:0;border-radius:12px;padding:0 21px;background:#273021;color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s,background .15s}.btn:hover:not(:disabled){background:#465438;transform:translateY(-1px)}.btn.alt{background:#f1f3eb;color:#48513f;border:1px solid #e5e8dc}.btn.alt:hover:not(:disabled){background:#e8ecdf}.btn:disabled{opacity:.4;cursor:not-allowed}
+      .lower{max-width:820px;margin:17px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:15px}.info{background:#fff;border:1px solid #e8e9e1;border-radius:19px;padding:21px}.info h2{font-family:'Space Grotesk',sans-serif;font-size:17px;letter-spacing:-.5px;margin:0 0 14px}.score-line{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f1eb;color:#7a8174;font-size:13px}.score-line:last-child{border:0;padding-bottom:0}.score-line strong{color:#30372a;font-variant-numeric:tabular-nums}.steps{display:grid;gap:12px}.step{display:flex;gap:11px;align-items:flex-start;color:#737a6e;font-size:13px;line-height:1.5}.step b{flex:none;width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:#eff4df;color:#617d29;font-size:11px}
+      .faq{max-width:820px;margin:54px auto 0}.faq-heading{margin-bottom:17px}.faq-heading small{color:#84916d;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.faq h2{font-family:'Space Grotesk',sans-serif;font-size:25px;letter-spacing:-1px;margin:7px 0}.faq details{border-bottom:1px solid #e3e6dc;padding:16px 2px}.faq summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:'+';color:#849d49;font-size:19px;line-height:14px}.faq details[open] summary:after{content:'−'}.faq details p{max-width:700px;color:#737a6e;font-size:13px;line-height:1.75;margin:11px 0 0}.footer{border-top:1px solid #e4e6dc;padding:22px 0 30px;color:#8a9083;font-size:12px;text-align:center}
+      @media(max-width:620px){.wrap{width:min(100% - 28px,1040px)}.nav{height:65px}.nav-right{font-size:10px}main{padding:39px 0 55px}.hero{margin-bottom:23px}.hero h1{letter-spacing:-2.2px}.hero p{font-size:13px}.game{padding:13px;border-radius:19px}.game-head{margin:2px 2px 13px}.metrics{gap:7px}.metric{padding:11px 9px}.metric strong{font-size:19px}.metric small{font-size:9px;letter-spacing:.6px}#arena{min-height:255px;padding:20px}.arena-title{letter-spacing:-1px}.lower{grid-template-columns:1fr;gap:11px}.info{padding:18px}.faq{margin-top:40px}}
+      @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
     </style>
   </head>
   <body>
-    <div class="shell">
-      <header class="top"><a class="brand" href="/" aria-label="Reaction Time Tester home">reaction<span>time</span>tester</a><span class="pill">FREE · NO SIGN-UP</span></header>
+    <div class="wrap">
+      <header class="nav">
+        <a class="logo" href="/" aria-label="Reaction Time Tester home"><span class="logo-mark">↗</span><span>reflex<span>lab</span></span></a>
+        <div class="nav-right"><span class="dot"></span> FREE TOOL <span>·</span> NO SIGN-UP</div>
+      </header>
       <main>
-        <section class="intro"><div class="eyebrow">Reflex test</div><h1>How fast are your<br />reactions?</h1><p>Test your reaction time in milliseconds. Wait for the screen to turn green, then tap or click as quickly as you can.</p></section>
-        <section class="test-card" aria-label="Reaction time test">
-          <div class="stats">
-            <div class="stat"><small>Round</small><strong id="round">0 / 5</strong></div>
-            <div class="stat"><small>Last reaction</small><strong id="last">— ms</strong></div>
-            <div class="stat"><small>Average</small><strong id="average">— ms</strong></div>
+        <section class="hero">
+          <div class="kicker"><span class="dot"></span> THE REFLEX CHALLENGE</div>
+          <h1>Think fast.<br /><em>React faster.</em></h1>
+          <p>How sharp are your reflexes? Take the 5-round reaction test and find out how many milliseconds it takes you to respond.</p>
+        </section>
+        <section class="game" aria-label="Reaction time test">
+          <div class="game-head"><span class="game-label">Your reaction test</span><span class="round-count" id="round">ROUND 0 OF 5</span></div>
+          <div class="progress"><div class="progress-fill" id="progress"></div></div>
+          <div class="metrics">
+            <div class="metric"><small>Last reaction</small><strong id="last">— <small>ms</small></strong></div>
+            <div class="metric"><small>Session average</small><strong id="average">— <small>ms</small></strong></div>
+            <div class="metric"><small>Personal best</small><strong id="personalBest">— <small>ms</small></strong></div>
           </div>
           <button id="arena" type="button" aria-live="polite">
-            <span class="arena-icon" id="arenaIcon">⚡</span><span class="arena-title" id="arenaTitle">Ready to test your reflexes?</span><span class="arena-sub" id="arenaSub">Press start, wait for green, and react as fast as possible.</span><span class="arena-hint" id="arenaHint">5 rounds · milliseconds</span>
+            <span class="arena-symbol" id="arenaIcon">✳</span>
+            <span class="arena-title" id="arenaTitle">Ready when you are.</span>
+            <span class="arena-sub" id="arenaSub">Press start below. When the panel turns green, tap or click as quickly as you can.</span>
+            <span class="arena-hint" id="arenaHint">5 rounds · takes about 30 seconds</span>
           </button>
-          <div class="controls"><button class="btn" id="start">Start test</button><button class="btn secondary" id="reset" type="button">Reset</button><button class="btn secondary" id="share" type="button" disabled>Share result</button></div>
+          <div class="actions"><button class="btn" id="start" type="button">Start the test <span aria-hidden="true">→</span></button><button class="btn alt" id="reset" type="button">Reset</button><button class="btn alt" id="share" type="button" disabled>Share result ↗</button></div>
         </section>
-        <section class="below">
-          <div class="panel"><h2>Your results</h2><div class="score-row"><span>Best reaction</span><strong id="best">—</strong></div><div class="score-row"><span>Average reaction</span><strong id="summaryAverage">—</strong></div><div class="score-row"><span>Performance</span><strong id="rating">Not tested</strong></div><div class="score-row"><span>Personal best</span><strong id="personalBest">—</strong></div></div>
-          <div class="panel"><h2>How to play</h2><ul><li>Press <b>Start test</b> to begin a round.</li><li>Wait while the panel is blue or red.</li><li>When it turns green, click or tap immediately.</li><li>Complete five rounds to get your average score.</li><li>Clicking before green counts as a false start.</li></ul></div>
+        <section class="lower">
+          <div class="info"><h2>Your scorecard</h2><div class="score-line"><span>Fastest round</span><strong id="best">—</strong></div><div class="score-line"><span>Average reaction</span><strong id="summaryAverage">—</strong></div><div class="score-line"><span>Reflex rating</span><strong id="rating">Not tested</strong></div><div class="score-line"><span>Personal record</span><strong id="record">—</strong></div></div>
+          <div class="info"><h2>How it works</h2><div class="steps"><div class="step"><b>1</b><span>Press start and wait. The panel will turn a warm colour.</span></div><div class="step"><b>2</b><span>The moment it turns green, tap or click the panel.</span></div><div class="step"><b>3</b><span>Complete all five rounds to see your average and best time.</span></div></div></div>
         </section>
-        <section class="faq"><h2>About the reaction time test</h2>
-          <details open><summary>What is reaction time?</summary><p>Reaction time is the interval between noticing a stimulus and responding to it. This test measures the time between the screen turning green and your click or tap.</p></details>
-          <details><summary>What is a good reaction time?</summary><p>Results vary with age, alertness, device, display refresh rate, and input hardware. Roughly 200–250 ms is a common recreational benchmark, but this browser test is not a medical or scientific assessment.</p></details>
-          <details><summary>Why do I get different scores?</summary><p>Sleep, focus, anticipation, screen refresh rate, browser scheduling, and mouse or touchscreen latency can all affect a result. Take several rounds and compare averages on the same device.</p></details>
-          <details><summary>Does this test save my results?</summary><p>Your personal best is stored locally in this browser. The test does not require an account or send your scores to a server.</p></details>
+        <section class="faq">
+          <div class="faq-heading"><small>GOOD TO KNOW</small><h2>A little about reaction time</h2></div>
+          <details open><summary>What does this reaction test measure?</summary><p>It measures the time between the screen changing to green and your click or tap, in milliseconds. It is a simple browser-based reflex test, not a medical or scientific assessment.</p></details>
+          <details><summary>What is considered a good reaction time?</summary><p>Many people score somewhere around 200–300 ms on a simple visual test. Results vary with alertness, age, display refresh rate, browser, and input device, so use the score as a personal benchmark rather than a diagnosis or competition-grade measurement.</p></details>
+          <details><summary>Why does my score change between attempts?</summary><p>Focus, fatigue, anticipation, screen refresh rate, browser scheduling, and mouse or touchscreen latency can all affect your result. For a fair comparison, use the same device and take several rounds.</p></details>
+          <details><summary>Are my results saved?</summary><p>Your personal best is stored locally in this browser. No account is needed, and your reaction scores are not sent to a server.</p></details>
         </section>
       </main>
-      <footer class="footer">A simple, free reaction speed test. Results are estimates and depend on your device.</footer>
+      <footer class="footer">Made for curious minds and quick reflexes. Results depend on your device and connection.</footer>
     </div>
     <script>
       const arena = document.querySelector("#arena");
@@ -74,64 +91,65 @@ const description = "Test your reaction speed with a free online reaction time t
         $("arenaSub").textContent = sub; $("arenaHint").textContent = hint;
       }
       function update() {
-        $("round").textContent = round + " / 5";
-        $("last").textContent = rounds.length ? rounds[rounds.length-1] + " ms" : "— ms";
-        $("average").textContent = rounds.length ? average(rounds) + " ms" : "— ms";
-        $("personalBest").textContent = bestEver ? bestEver + " ms" : "—";
+        $("round").textContent = "ROUND " + round + " OF 5";
+        $("last").innerHTML = (rounds.length ? rounds[rounds.length-1] : "—") + ' <small>ms</small>';
+        $("average").innerHTML = (rounds.length ? average(rounds) : "—") + ' <small>ms</small>';
+        $("personalBest").innerHTML = (bestEver || "—") + ' <small>ms</small>';
+        $("record").textContent = bestEver ? bestEver + " ms" : "—";
+        $("progress").style.width = (round / 5 * 100) + "%";
       }
       function startRound() {
         clearTimeout(timer); state = "waiting"; round++;
         update(); startBtn.disabled = true; shareBtn.disabled = true;
-        paint("waiting","⌛","Wait for green…","Keep your finger or mouse ready. Do not click yet.","Clicking now is a false start");
+        paint("waiting","⌛","Hold your nerve…","Keep your finger or mouse ready. Wait for the green signal.","TOO EARLY? THIS ROUND RESTARTS");
         timer = setTimeout(() => {
           if (state !== "waiting") return;
           state = "ready"; startedAt = performance.now();
-          paint("ready","🟢","CLICK NOW!","Tap or click anywhere in the green panel.","React as quickly as you can");
+          paint("ready","GO!","TAP NOW","Click or tap anywhere on this green panel. Be quick!","CLICK · TAP · REACT");
         }, randomDelay());
       }
       function finishRound(ms) {
         rounds.push(ms); state = "roundDone"; update();
-        paint("result","⚡",ms + " ms","Reaction recorded. " + (round < 5 ? "Get ready for the next round." : "You completed all five rounds."),"Round " + round + " of 5");
-        startBtn.disabled = false; startBtn.textContent = round < 5 ? "Next round" : "See results";
+        paint("result","✳",ms + " ms","Nice response. " + (round < 5 ? "Take a breath, then continue to the next round." : "All five rounds are complete. Reveal your scorecard below."),"ROUND " + round + " COMPLETE");
+        startBtn.disabled = false; startBtn.textContent = round < 5 ? "Next round →" : "See my results →";
       }
       function finishTest() {
         const avg = average(rounds), best = Math.min(...rounds);
         lastAverage = avg;
-        const rating = avg < 200 ? "Very fast" : avg < 250 ? "Fast" : avg < 300 ? "Average" : avg < 400 ? "Below average" : "Keep practising";
+        const rating = avg < 200 ? "Lightning fast" : avg < 250 ? "Quick reflexes" : avg < 300 ? "On the mark" : avg < 400 ? "Keep practising" : "Warm up & retry";
         $("best").textContent = best + " ms"; $("summaryAverage").textContent = avg + " ms"; $("rating").textContent = rating;
         if (!bestEver || best < bestEver) { bestEver = best; localStorage.setItem("rt-best", String(best)); }
-        $("personalBest").textContent = bestEver + " ms";
-        paint("result","🏁",avg + " ms average",rating + " · Best round: " + best + " ms","Test complete · 5 rounds");
-        startBtn.disabled = false; startBtn.textContent = "Test again"; shareBtn.disabled = false;
+        update();
+        paint("result","🏁",avg + " ms average",rating + " · Your fastest round was " + best + " ms.","CHALLENGE COMPLETE · 5 OF 5");
+        startBtn.disabled = false; startBtn.textContent = "Try again ↗"; shareBtn.disabled = false;
       }
       function falseStart() {
-        clearTimeout(timer); state = "false"; startBtn.disabled = false; startBtn.textContent = "Try again";
-        paint("result","✕","Too early!","You clicked before the screen turned green. No score was recorded.","False start");
+        clearTimeout(timer); state = "false"; startBtn.disabled = false; startBtn.textContent = "Restart round →";
+        paint("result","↺","A little too soon!","The signal was not green yet. Your score was not recorded. Take a breath and try again.","FALSE START · ROUND NOT COUNTED");
+        round = Math.max(0, round - 1); update();
       }
       function react() {
         if (state === "waiting") { falseStart(); return; }
-        if (state === "ready") {
-          const ms = Math.round(performance.now() - startedAt);
-          finishRound(ms);
-        }
+        if (state === "ready") finishRound(Math.round(performance.now() - startedAt));
       }
       arena.addEventListener("click", () => { if (state === "waiting" || state === "ready") react(); });
       startBtn.addEventListener("click", () => {
         if (round === 5 && rounds.length === 5 && state === "roundDone") { finishTest(); return; }
         if (state === "idle" || state === "roundDone" || state === "false") startRound();
+        else if (state === "complete") reset();
       });
       resetBtn.addEventListener("click", reset);
       function reset() {
         clearTimeout(timer); state = "idle"; rounds = []; round = 0; lastAverage = null;
-        startBtn.disabled = false; startBtn.textContent = "Start test"; shareBtn.disabled = true;
+        startBtn.disabled = false; startBtn.textContent = "Start the test →"; shareBtn.disabled = true; shareBtn.textContent = "Share result ↗";
         $("best").textContent = "—"; $("summaryAverage").textContent = "—"; $("rating").textContent = "Not tested";
-        update(); paint("","⚡","Ready to test your reflexes?","Press start, wait for green, and react as fast as possible.","5 rounds · milliseconds");
+        update(); paint("","✳","Ready when you are.","Press start below. When the panel turns green, tap or click as quickly as you can.","5 ROUNDS · TAKES ABOUT 30 SECONDS");
       }
       shareBtn.addEventListener("click", async () => {
         if (!lastAverage) return;
-        const text = "My average reaction time is " + lastAverage + " ms. Test your reflexes!";
+        const text = "My average reaction time is " + lastAverage + " ms. How fast are your reflexes?";
         if (navigator.share) { try { await navigator.share({title:"My reaction time",text,url:location.href}); } catch {} }
-        else { try { await navigator.clipboard.writeText(text + " " + location.href); shareBtn.textContent = "Copied!"; setTimeout(()=>shareBtn.textContent="Share result",1600); } catch {} }
+        else { try { await navigator.clipboard.writeText(text + " " + location.href); shareBtn.textContent = "Copied ✓"; setTimeout(()=>shareBtn.textContent="Share result ↗",1600); } catch {} }
       });
       update();
     </script>
