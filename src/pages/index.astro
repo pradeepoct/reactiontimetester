@@ -117,11 +117,8 @@ const description = "Test your reaction speed with a free online reaction time t
       }
       arena.addEventListener("click", () => { if (state === "waiting" || state === "ready") react(); });
       startBtn.addEventListener("click", () => {
-        if (round >= 5 && rounds.length === 5) { reset(); startRound(); return; }
-        if (state === "idle" || state === "roundDone" || state === "false") {
-          if (round === 5 && rounds.length === 5) { finishTest(); return; }
-          startRound();
-        }
+        if (round === 5 && rounds.length === 5 && state === "roundDone") { finishTest(); return; }
+        if (state === "idle" || state === "roundDone" || state === "false") startRound();
       });
       resetBtn.addEventListener("click", reset);
       function reset() {
