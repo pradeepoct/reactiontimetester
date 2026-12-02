@@ -114,6 +114,7 @@ const description = "How fast are your reflexes? Take this free five-round react
         startBtn.disabled = false; startBtn.textContent = round < 5 ? "Next round →" : "See my results →";
       }
       function finishTest() {
+        state = "complete";
         const avg = average(rounds), best = Math.min(...rounds);
         lastAverage = avg;
         const rating = avg < 200 ? "Lightning fast" : avg < 250 ? "Quick reflexes" : avg < 300 ? "On the mark" : avg < 400 ? "Keep practising" : "Warm up & retry";
@@ -136,7 +137,7 @@ const description = "How fast are your reflexes? Take this free five-round react
       startBtn.addEventListener("click", () => {
         if (round === 5 && rounds.length === 5 && state === "roundDone") { finishTest(); return; }
         if (state === "idle" || state === "roundDone" || state === "false") startRound();
-        else if (state === "complete") reset();
+        else if (state === "complete") { reset(); startRound(); }
       });
       resetBtn.addEventListener("click", reset);
       function reset() {
